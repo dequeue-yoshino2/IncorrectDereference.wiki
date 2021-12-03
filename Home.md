@@ -69,7 +69,7 @@ ObjHeader* BackRefFromAssociatedObject::ref() const {
 RUNTIME_NORETURN inline void throwIllegalSharingException(ObjHeader* object) {
   // TODO: add some info about the context.
   // Note: retrieving 'type_info()' is supposed to be correct even for unowned object.
-  ThrowIllegalObjectSharingException(object->type_info(), object);
+  ThrowIllegalObjectSharingException(object->type_info(), object); // ここまで来る
 }
 ```
 
