@@ -36,21 +36,14 @@ extern "C" OBJ_GETTER(Kotlin_ObjCExport_refFromObjC, id obj) {
 
 **BackRefFromAssociatedObject.ref()**
 
-[URL](https://github.com/JetBrains/kotlin/blob/829d1d887636689955b56beebdbb8725e908ef0f/kotlin-native/runtime/src/main/cpp/MemorySharedRefs.cpp#L87)
+[URL](https://github.com/JetBrains/kotlin/blob/829d1d887636689955b56beebdbb8725e908ef0f/kotlin-native/runtime/src/main/cpp/MemorySharedRefs.cpp#L210)
 
 ```
 template <ErrorPolicy errorPolicy>
-ObjHeader* KRefSharedHolder::ref() const {
+ObjHeader* BackRefFromAssociatedObject::ref() const {
   kotlin::AssertThreadState(kotlin::ThreadState::kRunnable);
-  if (!ensureRefAccessible<errorPolicy>(obj_, context_)) {
-    return nullptr;
-  }
+  RuntimeAssert(obj_ != nullptr, "no valid Kotlin object found");
 
-  AdoptReferenceFromSharedVariable(obj_);
-  return obj_;
-template <ErrorPolicy errorPolicy>
-ObjHeader* KRefSharedHolder::ref() const {
-  kotlin::AssertThreadState(kotlin::ThreadState::kRunnable);
   if (!ensureRefAccessible<errorPolicy>(obj_, context_)) {
     return nullptr;
   }
@@ -68,6 +61,17 @@ ObjHeader* KRefSharedHolder::ref() const {
 
 [URL](https://github.com/JetBrains/kotlin/blob/829d1d887636689955b56beebdbb8725e908ef0f/kotlin-native/runtime/src/main/cpp/MemorySharedRefs.cpp#L28)
 
+```
+```
+
 ## ThrowIllegalObjectSharingException
 
 [URL](https://github.com/JetBrains/kotlin/blob/829d1d887636689955b56beebdbb8725e908ef0f/kotlin-native/runtime/src/main/kotlin/kotlin/native/concurrent/Internal.kt#L113)
+
+```
+@ExportForCppRuntime
+internal fun ThrowIllegalObjectSharingException(typeInfo: NativePtr, address: NativePtr) {
+    val description = DescribeObjectForDebugging(typeInfo, address)
+    throw IncorrectDereferenceException("illegal attempt to access non-shared $description from other thread")
+}
+```
