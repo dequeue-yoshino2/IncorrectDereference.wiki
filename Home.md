@@ -123,3 +123,10 @@ internal fun ThrowIllegalObjectSharingException(typeInfo: NativePtr, address: Na
     throw IncorrectDereferenceException("illegal attempt to access non-shared $description from other thread")
 }
 ```
+
+# まとめ
+
+- Kotlinで定義したクラスは暗黙的にKotlinBaseを継承している
+- Kotlinで定義したクラスは生成元のスレッド情報を保持している
+- getterにアクセスした時などに呼び出し元スレッドの確認が行われる
+- 生成元スレッド以外から呼び出された時にIncorrectDereferenceExceptionをスローする
