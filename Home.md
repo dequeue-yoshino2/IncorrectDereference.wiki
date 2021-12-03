@@ -2,28 +2,30 @@
 
 ## objc2kotlin.7
 
-https://github.com/JetBrains/kotlin/blob/v1.6.0/kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/llvm/objcexport/ObjCExportCodeGenerator.kt#L771
+[URL](https://github.com/JetBrains/kotlin/blob/v1.6.0/kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/llvm/objcexport/ObjCExportCodeGenerator.kt#L771)
+
+KotlinからObjective-Cのコード生成の時に埋め込まれる。
 
 ## Kotlin_ObjCExport_refFromObjC
 
-https://github.com/JetBrains/kotlin/blob/829d1d887636689955b56beebdbb8725e908ef0f/kotlin-native/runtime/src/main/cpp/ObjCExport.mm#L548
+[URL](https://github.com/JetBrains/kotlin/blob/829d1d887636689955b56beebdbb8725e908ef0f/kotlin-native/runtime/src/main/cpp/ObjCExport.mm#L548)
 
-## [-[KotlinBase toKotlin:]
+## -[KotlinBase toKotlin:]
 
-https://github.com/JetBrains/kotlin/blob/829d1d887636689955b56beebdbb8725e908ef0f/kotlin-native/runtime/src/objc/cpp/ObjCExportClasses.mm#L47
+[URL](https://github.com/JetBrains/kotlin/blob/829d1d887636689955b56beebdbb8725e908ef0f/kotlin-native/runtime/src/objc/cpp/ObjCExportClasses.mm#L47)
 
 ## _ZNK27BackRefFromAssociatedObject3refIL11ErrorPolicy3EEEP9ObjHeaderv
 
-https://github.com/JetBrains/kotlin/blob/829d1d887636689955b56beebdbb8725e908ef0f/kotlin-native/runtime/src/main/cpp/MemorySharedRefs.cpp#L87
+[URL](https://github.com/JetBrains/kotlin/blob/829d1d887636689955b56beebdbb8725e908ef0f/kotlin-native/runtime/src/main/cpp/MemorySharedRefs.cpp#L87)
 
 ## _ZN12_GLOBAL__N_136terminateWithIllegalSharingExceptionEP9ObjHeader
 
-https://github.com/JetBrains/kotlin/blob/829d1d887636689955b56beebdbb8725e908ef0f/kotlin-native/runtime/src/main/cpp/MemorySharedRefs.cpp#L34
+[URL](https://github.com/JetBrains/kotlin/blob/829d1d887636689955b56beebdbb8725e908ef0f/kotlin-native/runtime/src/main/cpp/MemorySharedRefs.cpp#L34)
 
 ## _ZN12_GLOBAL__N_128throwIllegalSharingExceptionEP9ObjHeader
 
-https://github.com/JetBrains/kotlin/blob/829d1d887636689955b56beebdbb8725e908ef0f/kotlin-native/runtime/src/main/cpp/MemorySharedRefs.cpp#L28
+[URL](https://github.com/JetBrains/kotlin/blob/829d1d887636689955b56beebdbb8725e908ef0f/kotlin-native/runtime/src/main/cpp/MemorySharedRefs.cpp#L28)
 
 ## ThrowIllegalObjectSharingException
 
-https://github.com/JetBrains/kotlin/blob/829d1d887636689955b56beebdbb8725e908ef0f/kotlin-native/runtime/src/main/kotlin/kotlin/native/concurrent/Internal.kt#L113
+[URL](https://github.com/JetBrains/kotlin/blob/829d1d887636689955b56beebdbb8725e908ef0f/kotlin-native/runtime/src/main/kotlin/kotlin/native/concurrent/Internal.kt#L113)
