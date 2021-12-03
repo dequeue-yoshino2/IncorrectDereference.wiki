@@ -44,7 +44,7 @@ ObjHeader* BackRefFromAssociatedObject::ref() const {
   kotlin::AssertThreadState(kotlin::ThreadState::kRunnable);
   RuntimeAssert(obj_ != nullptr, "no valid Kotlin object found");
 
-  if (!ensureRefAccessible<errorPolicy>(obj_, context_)) {
+  if (!ensureRefAccessible<errorPolicy>(obj_, context_)) {　<- Call ensureRefAccessible()
     return nullptr;
   }
 
@@ -53,11 +53,48 @@ ObjHeader* BackRefFromAssociatedObject::ref() const {
 }
 ```
 
+```
+template <ErrorPolicy errorPolicy>
+bool ensureRefAccessible(ObjHeader* object, ForeignRefContext context) {
+  static_assert(errorPolicy != ErrorPolicy::kIgnore, "Must've been handled by specialization");
+
+  if (isForeignRefAccessible(object, context)) { // ここで”外部からアクセスしていいか”を確認している
+    return true;
+  }
+
+  switch (errorPolicy) {
+    case ErrorPolicy::kDefaultValue:
+      return false;
+    case ErrorPolicy::kThrow:
+      throwIllegalSharingException(object);
+    case ErrorPolicy::kTerminate:
+      terminateWithIllegalSharingException(object);
+  }
+}
+```
+
 ## _ZN12_GLOBAL__N_136terminateWithIllegalSharingExceptionEP9ObjHeader
 
 **terminateWithIllegalSharingException()**
 
 [URL](https://github.com/JetBrains/kotlin/blob/829d1d887636689955b56beebdbb8725e908ef0f/kotlin-native/runtime/src/main/cpp/MemorySharedRefs.cpp#L34)
+
+```
+RUNTIME_NORETURN inline void terminateWithIllegalSharingException(ObjHeader* object) {
+#if KONAN_NO_EXCEPTIONS
+  // This will terminate.
+  throwIllegalSharingException(object); // ここか
+#else
+  try {
+    throwIllegalSharingException(object); // ここ
+  } catch (...) {
+    // A trick to terminate with unhandled exception. This will print a stack trace
+    // and write to iOS crash log.
+    std::terminate();
+  }
+#endif
+}
+```
 
 ## _ZN12_GLOBAL__N_128throwIllegalSharingExceptionEP9ObjHeader
 
