@@ -22,11 +22,43 @@ extern "C" OBJ_GETTER(Kotlin_ObjCExport_refFromObjC, id obj) {
 
 ## -[KotlinBase toKotlin:]
 
+**KotlinBase.toKotlin()**
+
 [URL](https://github.com/JetBrains/kotlin/blob/829d1d887636689955b56beebdbb8725e908ef0f/kotlin-native/runtime/src/objc/cpp/ObjCExportClasses.mm#L47)
+
+```
+-(KRef)toKotlin:(KRef*)OBJ_RESULT {
+  RETURN_OBJ(refHolder.ref<ErrorPolicy::kTerminate>()); <- Call BackRefFromAssociatedObject.ref()
+}
+```
 
 ## _ZNK27BackRefFromAssociatedObject3refIL11ErrorPolicy3EEEP9ObjHeaderv
 
+**BackRefFromAssociatedObject.ref()**
+
 [URL](https://github.com/JetBrains/kotlin/blob/829d1d887636689955b56beebdbb8725e908ef0f/kotlin-native/runtime/src/main/cpp/MemorySharedRefs.cpp#L87)
+
+```
+template <ErrorPolicy errorPolicy>
+ObjHeader* KRefSharedHolder::ref() const {
+  kotlin::AssertThreadState(kotlin::ThreadState::kRunnable);
+  if (!ensureRefAccessible<errorPolicy>(obj_, context_)) {
+    return nullptr;
+  }
+
+  AdoptReferenceFromSharedVariable(obj_);
+  return obj_;
+template <ErrorPolicy errorPolicy>
+ObjHeader* KRefSharedHolder::ref() const {
+  kotlin::AssertThreadState(kotlin::ThreadState::kRunnable);
+  if (!ensureRefAccessible<errorPolicy>(obj_, context_)) {
+    return nullptr;
+  }
+
+  AdoptReferenceFromSharedVariable(obj_);
+  return obj_;
+}
+```
 
 ## _ZN12_GLOBAL__N_136terminateWithIllegalSharingExceptionEP9ObjHeader
 
