@@ -130,3 +130,11 @@ internal fun ThrowIllegalObjectSharingException(typeInfo: NativePtr, address: Na
 - Kotlinで定義したクラスは生成元のスレッド情報を保持している
 - getterにアクセスした時などに呼び出し元スレッドの確認が行われる
 - 生成元スレッド以外から呼び出された時にIncorrectDereferenceExceptionをスローする
+
+# 補足
+
+[このあたり](https://github.com/JetBrains/kotlin/blob/v1.6.0/kotlin-native/runtime/src/legacymm/cpp/Memory.cpp)が呼び出し元チェック処理っぽい。
+
+**runtime/src/legacymm/cpp/Memory.cpp** 
+
+パスにLegacy Memory Modelと書いてあるあたり構造的に問題があることは自覚していて、[新メモリモデル](https://github.com/JetBrains/kotlin/blob/master/kotlin-native/NEW_MM.md)に移行したいと言う意思が見える。
