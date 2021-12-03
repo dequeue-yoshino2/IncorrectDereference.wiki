@@ -62,6 +62,11 @@ ObjHeader* BackRefFromAssociatedObject::ref() const {
 [URL](https://github.com/JetBrains/kotlin/blob/829d1d887636689955b56beebdbb8725e908ef0f/kotlin-native/runtime/src/main/cpp/MemorySharedRefs.cpp#L28)
 
 ```
+RUNTIME_NORETURN inline void throwIllegalSharingException(ObjHeader* object) {
+  // TODO: add some info about the context.
+  // Note: retrieving 'type_info()' is supposed to be correct even for unowned object.
+  ThrowIllegalObjectSharingException(object->type_info(), object);
+}
 ```
 
 ## ThrowIllegalObjectSharingException
