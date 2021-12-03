@@ -55,9 +55,13 @@ ObjHeader* BackRefFromAssociatedObject::ref() const {
 
 ## _ZN12_GLOBAL__N_136terminateWithIllegalSharingExceptionEP9ObjHeader
 
+**terminateWithIllegalSharingException()**
+
 [URL](https://github.com/JetBrains/kotlin/blob/829d1d887636689955b56beebdbb8725e908ef0f/kotlin-native/runtime/src/main/cpp/MemorySharedRefs.cpp#L34)
 
 ## _ZN12_GLOBAL__N_128throwIllegalSharingExceptionEP9ObjHeader
+
+**throwIllegalSharingException()**
 
 [URL](https://github.com/JetBrains/kotlin/blob/829d1d887636689955b56beebdbb8725e908ef0f/kotlin-native/runtime/src/main/cpp/MemorySharedRefs.cpp#L28)
 
